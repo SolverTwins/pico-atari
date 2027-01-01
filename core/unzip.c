@@ -66,12 +66,13 @@ static int inflate(const uint8_t *in, uint32_t size, uint8_t *out, uint32_t max)
 }
 static uint32_t r2(const uint8_t *p) { return (uint32_t)(p[0] | p[1] << 8); }
 static uint32_t r4(const uint8_t *p) { return r2(p) | r2(p + 2) << 16; }
+uint32_t hc_unzip_crc;
 uint8_t *hc_unzip(void *(*alloc)(uint32_t), void (*release)(void *), const uint8_t *z, uint32_t size, uint32_t *out)
 {
     if (size < 22 || r4(z) != 0x04034b50) return NULL;
     uint32_t e = size - 22; while (r4(z + e) != 0x06054b50) if (!e-- || size - e > 65600) return NULL;
     uint32_t at = r4(z + e + 16), best = 0, big = 0;
-    for (int n = (int)r2(z + e + 10); n > 0 && at + 46 <= size && r4(z + at) == 0x02014b50; n--) { const uint32_t u = r4(z + at + 24); if (u > big) { big = u; best = at; } at += 46 + r2(z + at + 28) + r2(z + at + 30) + r2(z + at + 32); }
+    for (int n = (int)r2(z + e + 10); n > 0 && at + 46 <= size && r4(z + at) == 0x02014b50; n--) { const uint32_t u = r4(z + at + 24); if (hc_unzip_crc ? r4(z + at + 16) == hc_unzip_crc : u > big) { big = u; best = at; } at += 46 + r2(z + at + 28) + r2(z + at + 30) + r2(z + at + 32); }
     if (!big || big > 0x400000) return NULL;
     const uint8_t *c = z + best; const uint32_t cs = r4(c + 20), lo = r4(c + 42); if (lo + 30 > size) return NULL;
     const uint32_t d = lo + 30 + r2(z + lo + 26) + r2(z + lo + 28); if (d > size || cs > size - d) return NULL;

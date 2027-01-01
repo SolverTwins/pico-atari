@@ -2,9 +2,9 @@
 
 [En español](README.es.md)
 
-The Atari 2600, 5200 and 7800 on an RP2350, for pico-bootLoader: three programs, one for each console.
+The Atari 2600, 5200 and 7800, and the Atari 800XL and 130XE computers, on an RP2350, for pico-bootLoader: four programs.
 
-<img src="docs/atari2600.png" width="400"> <img src="docs/atari5200.png" width="400"> <img src="docs/atari7800.png" width="400"> 
+<img src="docs/atari2600.png" width="400"> <img src="docs/atari5200.png" width="400"> <img src="docs/atari7800.png" width="400"> <img src="docs/atari800.png" width="400"> 
 
 ## Hardware
 
@@ -14,11 +14,16 @@ The picture goes to HDMI, or to an ILI9341 panel when one is connected: [wiring 
 
 > **Overclock: read this first.** The program runs the RP2350 at 504 MHz and 1.70 V. That voltage is far outside its specification and can damage the board in the long run. Not every chip starts at that speed. And not every screen shows the picture: some do it well, on others it shakes or drops out, and some televisions show nothing at all. You use it at your own risk; a heatsink helps with the heat, not with the voltage.
 
-## Version 0.10
+## Version 0.11
+
+- **Atari 800XL and 130XE**, a fourth program: cartridges, `.atr` discs and `.xex` programs.
+- **About**, in the settings, and the day and the hour the program was made.
+
+**It has not been tried on a board yet**, only on a PC and, some programs, in a simulator of the board. The sources of the version before it are in the history, and those of 0.9.6 in the branch `v0.9.6`.
+
+Since 0.10:
 
 - **About**, in the settings: the machine, with games moving on its screen, and who made each part. The idea and the style are Frank Hoedemakers'.
-
-**It has not been tried on a board yet**, only on a PC and, some programs, in a simulator of the board. The version before it is in the branch `v0.9.6`.
 
 ## Installing
 
@@ -32,6 +37,12 @@ picoAtari5200;atari5200;Atari 5200
 picoAtari7800;atari7800;Atari 7800
 ```
 
+and this one to `/emu/computer.txt`:
+
+```
+picoAtari800;atari800;Atari 800XL and 130XE
+```
+
 ## Files on the card
 
 | Program | Cartridges | Also needed |
@@ -39,6 +50,7 @@ picoAtari7800;atari7800;Atari 7800
 | `picoAtari2600` | `/roms/A2600` (`.a26`, `.bin`) | |
 | `picoAtari5200` | `/roms/A5200` (`.a52`, `.bin`, `.car`) | `/BIOS/5200.rom` if you have it. Without it a small one of our own is used, and not every game runs |
 | `picoAtari7800` | `/roms/A7800` (`.a78`) | |
+| `picoAtari800` | `/roms/A800`: cartridges (`.car`, `.rom`, `.bin`), discs (`.atr`), programs (`.xex`) | `/BIOS/a800xl.zip`, MAME's |
 
 A cartridge may be in a `.zip`.
 
@@ -49,12 +61,13 @@ A cartridge may be in a `.zip`.
 | D-pad | Joystick |
 | A, B | Fire buttons |
 | START, SELECT | 2600 and 7800: Reset and Select. 5200: Start and Star |
+| Atari 800: START, X, Y, L, R | Start, Select, Option, Space and Return. The whole keyboard is on the screen with SELECT, or on USB |
 | SELECT + START | Settings, and leaving the game |
 | START + A | Pictures per second |
 
 ## State
 
-On a PC a few cartridges of each were looked at, and in a simulator of the RP2350-PiZero the three programs start a game. Nobody has reported from a real board yet.
+**Atari 800:** on a PC 27 titles were tried, cartridges and discs, and all but the title screen of Dropzone look right. On a PC a few cartridges of each were looked at, and in a simulator of the RP2350-PiZero the three programs start a game. Nobody has reported from a real board yet.
 
 ## Something wrong?
 

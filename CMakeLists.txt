@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 if(NOT MACHINE)
-    set(MACHINE a2600 CACHE STRING "a2600, a5200, a7800")
+    set(MACHINE a2600 CACHE STRING "a2600, a5200, a800, a7800")
 endif()
 set(HC_I2S_RING 2048)
 if(MACHINE STREQUAL "a2600")
@@ -15,6 +15,11 @@ elseif(MACHINE STREQUAL "a5200")
     set(projectname picoAtari5200)
     set(HC_DEFS HC_FOLDER="A5200" HC_SETTINGS=A52 HC_WHAT="Atari 5200 emulator" HC_AUDIO_BUFFER=2048
         "HC_PADKEYS={\"Start\",\"Star\",\"Hash\",\"Pause\",\"Reset\"}")
+elseif(MACHINE STREQUAL "a800")
+    set(projectname picoAtari800)
+    set(HC_DEFS HC_FOLDER="A800" HC_SETTINGS=A80 HC_WHAT="Atari 800XL and 130XE emulator" HC_AUDIO_BUFFER=2048
+        HC_CREDIT1="Discs and programs, as" HC_CREDIT2="Atari800 and Altirra do" HC_CREDIT3="Cartridge list: MAME"
+        "HC_PADKEYS={\"Start\",\"Select\",\"Option\",\"Space\",\"Return\"}")
 elseif(MACHINE STREQUAL "vectrex")
     set(projectname picoVectrex)
     set(HC_DEFS HC_FOLDER="VECTREX" HC_SETTINGS=VECTREX HC_WHAT="GCE Vectrex emulator" HC_AUDIO_BUFFER=2048 CT_M6809_IN_SRAM=1

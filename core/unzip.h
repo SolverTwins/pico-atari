@@ -6,6 +6,8 @@ extern "C" {
 #endif
 /* The biggest file inside a .zip, in alloc()ed memory; NULL if it cannot be
  * read (or it is not a zip) */
+/* not 0: the file with this CRC, not the biggest */
+extern uint32_t hc_unzip_crc;
 uint8_t *hc_unzip(void *(*alloc)(uint32_t), void (*release)(void *), const uint8_t *zip, uint32_t size, uint32_t *out);
 #ifdef __cplusplus
 }

@@ -1,0 +1,22 @@
+/* the cartridges that a plain dump says nothing of: by their CRC, from MAME's software lists */
+static const struct { uint32_t crc; uint8_t type; } carts[] = {
+    {0x00241602, C_WILL}, {0x003d3a36, C_OSS}, {0x025ab67a, C_TURBO}, {0x0483fa8b, C_ADA}, {0x04d3a9fb, C_WILL}, {0x0aa5ffdb, C_PHX},
+    {0x0b4bcfc5, C_SDX}, {0x0d00f072, C_BOB}, {0x0e99e18c, C_ATRAX}, {0x1014548a, C_WILL}, {0x11f334dc, C_WILL}, {0x146efe26, C_MAX8},
+    {0x147541a4, C_RIGHT}, {0x156e7460, C_ATRAX}, {0x1dccc2c7, C_TURBO}, {0x21db0d60, C_ATRAX}, {0x2d200f74, C_WILL}, {0x318ed507, C_BLIZ},
+    {0x3254ee87, C_SDX}, {0x337516b0, C_SDX}, {0x360a47b3, C_WILL}, {0x39fe57ee, C_WILL}, {0x3d68152e, C_WILL}, {0x3f06b111, C_OSS},
+    {0x3fb92d9e, C_TURBO}, {0x4102ca4f, C_OSS}, {0x45a8b12e, C_BLIZ}, {0x45c1ff0c, C_PHX}, {0x4870ed52, C_WILL}, {0x48be5d1e, C_SDX},
+    {0x49e18f6e, C_WILL}, {0x4a5fcefd, C_EXP}, {0x4d148a37, C_OSS}, {0x4d1dd418, C_TURBO}, {0x51931a08, C_OSS43}, {0x52df819c, C_MAX8},
+    {0x5498c7dc, C_TURBO}, {0x55e39b41, C_ATRAX}, {0x5752d29f, C_OSS43}, {0x5e033719, C_OSS43}, {0x60787a1a, C_BLIZ}, {0x629bc83b, C_WILL},
+    {0x62a7b77e, C_WILL}, {0x670c49c6, C_WILL}, {0x687c7a15, C_SDX}, {0x69fd5f8b, C_RIGHT}, {0x6bb5733c, C_SDX}, {0x6c79351e, C_WILL},
+    {0x7191a903, C_RIGHT}, {0x722e760e, C_WILL}, {0x72df4a5e, C_TURBO}, {0x74dba211, C_ATRAX}, {0x77c75598, C_OSS43}, {0x781e045c, C_SDX},
+    {0x78dbb563, C_WILL}, {0x79457426, C_ADA}, {0x800ab6d7, C_ATRAX}, {0x80fa21eb, C_ADA}, {0x8184c0d4, C_RIGHT}, {0x85ecbc95, C_WILL},
+    {0x8ccddb58, C_ATRAX}, {0x8e12b596, C_WILL}, {0x8f269d78, C_ATRAX}, {0x8f7e24df, C_WILL}, {0x914372c0, C_WILL}, {0x94a05568, C_OSS},
+    {0x9543ef90, C_ATRAX}, {0x97a8c904, C_WILL}, {0x9ca5d00d, C_BLIZ}, {0xa0252f95, C_ADA}, {0xa136fef3, C_WILL}, {0xa1c2f2a0, C_ATRAX},
+    {0xa1f90dfd, C_OSS}, {0xa2b4ee4d, C_WILL}, {0xa315afb6, C_RIGHT}, {0xa3ec2e58, C_SDX}, {0xa407eef0, C_BLIZ}, {0xa599c16c, C_ATRAX},
+    {0xa5aee6fd, C_TURBO}, {0xa68aa4a5, C_BLIZ}, {0xaafe6b95, C_WILL}, {0xab71896a, C_WILL}, {0xacbe80d9, C_WILL}, {0xad050724, C_WILL},
+    {0xade93e66, C_TURBO}, {0xae298a33, C_OSS43}, {0xb793b32e, C_ADA}, {0xbca7d11b, C_TURBO}, {0xbede95cd, C_TURBO}, {0xbedf99fe, C_WILL},
+    {0xc1da182c, C_WILL}, {0xc848a61c, C_BLIZ}, {0xc9bce220, C_PHX}, {0xcc7912ed, C_BOB}, {0xcdeb2c5c, C_DIA}, {0xd2159969, C_WILL},
+    {0xd3653f64, C_ATRAX}, {0xd9d5c193, C_ATRAX}, {0xda021439, C_PHX}, {0xda0a5ae4, C_WILL}, {0xdb0ca1eb, C_SDX}, {0xdc5a540b, C_ATRAX},
+    {0xde1ebece, C_SDX}, {0xdef97719, C_WILL}, {0xdf4520c1, C_SDX}, {0xe34facd9, C_ATRAX}, {0xe4ee1623, C_WILL}, {0xe825e9ab, C_SDX},
+    {0xe8b3fc3c, C_OSS43}, {0xe9f82c76, C_SDX}, {0xeb905cb4, C_OSS43}, {0xf25da498, C_BLIZ}, {0xf80b8c8c, C_BLIZ}, {0xfa100cbf, C_TURBO},
+    {0xfb0fa6d7, C_SDX}, {0xfc2f3210, C_WILL}, {0xff169415, C_DIA}};
